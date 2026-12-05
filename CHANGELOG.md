@@ -2,6 +2,11 @@
 
 Chaque section `## x.y.z` devient les notes de la version : elles s’affichent dans l’application après la mise à jour.
 
+## 1.0.1
+
+- Barre de navigation opaque : le texte ne transparaît plus derrière.
+- Message clair quand une photo HEIC ne peut pas être lue (enregistre-la en JPEG ou fais une capture d’écran).
+
 ## 1.0.0
 
 - Création de prompts détaillés à partir d’une ou plusieurs images de référence et/ou d’une description.

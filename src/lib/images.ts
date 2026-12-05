@@ -51,9 +51,18 @@ function render(img: HTMLImageElement, maxDim: number, quality: number): string 
   return canvas.toDataURL('image/jpeg', quality);
 }
 
+/** HEIC/HEIF photos (some Samsung phones, iPhones): Android's WebView cannot decode them. */
+const isHeic = (file: File) => /hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name);
+
 export async function processImageFile(file: File): Promise<PickedImage> {
   if (file.type && !file.type.startsWith('image/')) throw new Error(`« ${file.name} » n’est pas une image`);
-  const img = await loadImage(file);
+  let img: HTMLImageElement;
+  try {
+    img = await loadImage(file);
+  } catch (e) {
+    if (isHeic(file)) throw new Error('Photo HEIC non prise en charge : enregistre-la en JPEG ou fais une capture d’écran.');
+    throw e;
+  }
   const dataUrl = render(img, AI_MAX_DIM, 0.88);
   const thumb = render(img, THUMB_DIM, 0.72);
   return {

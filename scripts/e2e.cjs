@@ -215,6 +215,11 @@ async function waitForServer(url, ms = 20000) {
     await imgPage.locator('div').screenshot({ path: imgPath });
     await imgPage.close();
 
+    // A photo the WebView cannot decode (HEIC): explained, not added.
+    await page.getByTestId('file-input').setInputFiles({ name: 'IMG_0001.HEIC', mimeType: 'image/heic', buffer: Buffer.from('not really an image') });
+    await page.waitForSelector('[data-testid="toast"] >> text=HEIC non prise en charge');
+    assert.equal(await page.locator('.image-tile img').count(), 0);
+
     await page.getByTestId('file-input').setInputFiles(imgPath);
     await page.waitForSelector('.image-tile img');
     await page.getByTestId('description').fill('en version réelle, sur un toit au coucher du soleil');
