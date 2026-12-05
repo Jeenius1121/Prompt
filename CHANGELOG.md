@@ -2,6 +2,10 @@
 
 Chaque section `## x.y.z` devient les notes de la version : elles s’affichent dans l’application après la mise à jour.
 
+## 1.0.2
+
+- Notifications plus lisibles : les messages longs prennent toute la largeur, restent plus longtemps à l’écran et se ferment d’un appui.
+
 ## 1.0.1
 
 - Barre de navigation opaque : le texte ne transparaît plus derrière.

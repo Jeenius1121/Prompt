@@ -219,6 +219,9 @@ async function waitForServer(url, ms = 20000) {
     await page.getByTestId('file-input').setInputFiles({ name: 'IMG_0001.HEIC', mimeType: 'image/heic', buffer: Buffer.from('not really an image') });
     await page.waitForSelector('[data-testid="toast"] >> text=HEIC non prise en charge');
     assert.equal(await page.locator('.image-tile img').count(), 0);
+    await shot('06a-erreur-heic');
+    await page.getByTestId('toast').click(); // tap to dismiss
+    await page.waitForSelector('[data-testid="toast"]', { state: 'hidden', timeout: 1000 });
 
     await page.getByTestId('file-input').setInputFiles(imgPath);
     await page.waitForSelector('.image-tile img');

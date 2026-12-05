@@ -111,7 +111,8 @@ export default function App() {
   const showToast = useCallback((message: string) => {
     window.clearTimeout(toastTimer.current);
     setToast(message);
-    toastTimer.current = window.setTimeout(() => setToast(null), 2400);
+    // Long enough to read: about 2.5 s for "Copié ✓", up to 6 s for a three-line error.
+    toastTimer.current = window.setTimeout(() => setToast(null), Math.min(6000, 2000 + message.length * 40));
   }, []);
 
   const updateSettings = useCallback((s: Settings) => {
@@ -628,7 +629,7 @@ export default function App() {
       ) : null}
 
       {toast ? (
-        <div className="toast" role="status" data-testid="toast">
+        <div className="toast" role="status" data-testid="toast" onClick={() => setToast(null)}>
           {toast}
         </div>
       ) : null}
