@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash logo: gradient disc filling the visible 2/3 circle, with the sparkles. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M54,18A36,36 0,1 1,54 90A36,36 0,1 1,54 18Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="18"
+                android:startY="18"
+                android:endX="90"
+                android:endY="90">
+                <item android:offset="0" android:color="#FF8B5CF6" />
+                <item android:offset="0.55" android:color="#FFD946EF" />
+                <item android:offset="1" android:color="#FFEC4899" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <group
+        android:scaleX="0.11927"
+        android:scaleY="0.11927"
+        android:translateX="22.04"
+        android:translateY="23.47">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M256,92l38,110 110,38 -110,38 -38,110 -38,-110 -110,-38 110,-38z" />
+        <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.9" android:pathData="M392,312l14,40 40,14 -40,14 -14,40 -14,-40 -40,-14 40,-14z" />
+        <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.8" android:pathData="M128,92l10,28 28,10 -28,10 -10,28 -10,-28 -28,-10 28,-10z" />
+    </group>
+</vector>
