@@ -1110,9 +1110,7 @@ select.input {
   justify-content: center;
   gap: 4px;
   padding: 6px 12px calc(6px + var(--safe-bottom));
-  background: rgba(15, 13, 26, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #0f0d1a;
   border-top: 1px solid var(--border);
 }
 
